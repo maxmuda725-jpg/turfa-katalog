@@ -37,16 +37,18 @@ body{margin:0}[hidden]{display:none!important}
 .kat .sarlavha{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
 .kat h2{flex:1 1 100%;font-size:24px;font-weight:800;line-height:1.1;margin:0}
 .kat select{flex:1 1 140px;max-width:240px;height:44px;border:1px solid #ecc9d2;border-radius:10px;background:#fff;padding:0 10px}
-.kat .tovarlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 12px;align-items:start}
+.kat .tovarlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:26px 16px;align-items:start}
 .kat .tovar img{border-radius:14px}
-.kat .tovar b{display:block;color:var(--anor);font-size:18px;font-weight:800;margin-top:7px}
+.kat .tovar{width:100%}
+.kat .tovar small{display:block;font-size:17px;font-weight:600;color:var(--siyoh)}
+.kat .tovar b{display:block;color:var(--anor);font-size:24px;line-height:1.2;font-weight:800;margin-top:7px}
 .kat .tovar span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.25}
 .kat small{color:var(--kul);font-size:13px;overflow-wrap:anywhere}
 .kat .xabar{text-align:center;color:var(--kul);padding:32px 0}
-.kat dialog{margin:auto;border:0;padding:0;border-radius:18px;width:min(760px,calc(100vw - 24px));max-height:92dvh;overflow:auto;background:#fff;color:var(--siyoh)}
+.kat dialog{margin:auto;border:0;padding:0;border-radius:18px;width:min(1000px,calc(100vw - 16px));max-height:96dvh;overflow:auto;background:#fff;color:var(--siyoh)}
 .kat dialog::backdrop{background:#000a}
 .kat .ich{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));position:relative}
-.kat .ich>img{height:100%;max-height:420px;object-fit:contain;background:#fff}
+.kat .ich>img{height:auto;aspect-ratio:auto;max-height:78dvh;align-self:center;object-fit:contain;background:#fff}
 .kat .ich>div{padding:18px;display:flex;flex-direction:column;gap:8px}
 .kat .yop{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0004;font-size:26px;line-height:44px;text-align:center;z-index:1}
 .kat h3{font-size:22px;font-weight:800;line-height:1.15;margin:0;overflow-wrap:anywhere}
@@ -68,7 +70,6 @@ body{margin:0}[hidden]{display:none!important}
 <div id="ichki" hidden><button class="orqa" id="orqa">← Barcha bo‘limlar</button><nav class="guruhlar qator" id="qator"></nav></div>
 <div class="sarlavha" id="sarlavha" hidden><h2 id="nom"></h2>
 <select id="narx" aria-label="Narx"><option value="">Har qanday narx</option><option value="0-20000">20 000 gacha</option><option value="20000-50000">20 000 – 50 000</option><option value="50000-100000">50 000 – 100 000</option><option value="100000-300000">100 000 – 300 000</option><option value="300000-99999999">300 000 dan yuqori</option></select>
-<select id="yil" aria-label="Yil"><option value="">Hamma yillar</option></select>
 <select id="tartib" aria-label="Tartib"><option value="">Avval yangilari</option><option value="arzon">Avval arzonlari</option><option value="qimmat">Avval qimmatlari</option></select></div>
 <section class="tovarlar" id="tovarlar"></section><div id="oxir"></div>
 </main>
@@ -86,8 +87,8 @@ let B=[],T=[],guruh='',bolim=null,royxat=[],soni=0,taymer;
 
 function tanla(c){bolim=c;if(c!==null)guruh=B[c].g;chiz();scrollTo(0,0)}
 function chiz(){
- const soz=norm($('q').value).split(/\s+/).filter(Boolean),o=$('narx').value,y=$('yil').value,t=$('tartib').value,[a,b]=(o||'0-0').split('-').map(Number),bosh=bolim===null&&!soz.length&&!o&&!y&&!t;
- royxat=T.filter(x=>(bolim===null||x.c===bolim)&&(!y||x.d.startsWith(y))&&(!o||x.p.length&&x.p[0]>=a&&x.p[0]<=b)&&soz.every(w=>/^\d[\d-]*$/.test(w)?x.kk.startsWith(w)||(w.length>2&&x.kk.includes(w)):x.h.includes(w)));
+ const soz=norm($('q').value).split(/\s+/).filter(Boolean),o=$('narx').value,t=$('tartib').value,[a,b]=(o||'0-0').split('-').map(Number),bosh=bolim===null&&!soz.length&&!o&&!t;
+ royxat=T.filter(x=>(bolim===null||x.c===bolim)&&(!o||x.p.length&&x.p[0]>=a&&x.p[0]<=b)&&soz.every(w=>/^\d[\d-]*$/.test(w)?x.kk.startsWith(w)||(w.length>2&&x.kk.includes(w)):x.h.includes(w)));
  if(t==='arzon')royxat.sort((x,z)=>(x.p[0]??1e12)-(z.p[0]??1e12));if(t==='qimmat')royxat.sort((x,z)=>(z.p[0]??0)-(x.p[0]??0));
  $('bosh').hidden=!bosh;$('ichki').hidden=bolim===null;
  if(bosh){$('guruhlar').replaceChildren(...[...new Set(B.map(b=>b.g))].map(g=>el('button',{'aria-pressed':g===guruh,onclick:()=>{guruh=g;chiz()}},g)));
@@ -98,23 +99,23 @@ function chiz(){
  $('holat').hidden=!!royxat.length;$('holat').textContent='Hech narsa topilmadi. Qisqaroq so‘z yoki kod yozib ko‘ring.';
  $('tovarlar').replaceChildren();soni=0;yana();orqaTugma()}
 function yana(){if(soni>=royxat.length&&soni)return;
- $('tovarlar').append(...royxat.slice(soni,soni+=QADAM).map(x=>el('button',{class:'tovar',onclick:()=>och(x)},rasm(x.i,x.n),el('b',null,narx(x)),el('span',null,x.n),el('small',null,(x.k?`Kod: ${x.k} · `:'')+x.d.slice(0,4)+'-yil'))));
+ $('tovarlar').append(...royxat.slice(soni,soni+=QADAM).map(x=>el('button',{class:'tovar',onclick:()=>och(x)},rasm(x.i,x.n),el('b',null,narx(x)),x.k&&el('small',null,'Kod: '+x.k),el('span',null,x.n))));
  kuzat.unobserve($('oxir'));if(soni<royxat.length)kuzat.observe($('oxir'))}
 const kuzat=new IntersectionObserver(e=>e.at(-1).isIntersecting&&yana(),{rootMargin:'800px'});
 const tgOch=e=>{if(tg()?.initData){e.preventDefault();tg().openTelegramLink(e.currentTarget.href)}};
 function och(x){const xat=`Assalomu alaykum! Shu tovar bormi?\n${x.n}${x.k?`\nKod: ${x.k}`:''}${x.p.length?`\nNarxi: ${narx(x)}`:''}\nhttps://t.me/${KANAL}/${x.i}`,h={target:'_blank',rel:'noopener noreferrer',onclick:tgOch};
  $('oyna').replaceChildren(el('div',{class:'ich'},el('button',{class:'yop','aria-label':'Yopish',onclick:()=>$('oyna').close()},'×'),rasm(x.i,x.n),el('div',null,el('h3',null,x.n),el('strong',null,narx(x)),x.k&&el('p',null,'Kod: '+x.k),el('pre',null,x.t),
   el('a',{class:'asosiy',href:`https://t.me/${SOTUVCHI}?text=${encodeURIComponent(xat)}`,...h},'Sotuvchiga yozish'),el('a',{class:'ikkinchi',href:`https://t.me/${KANAL}/${x.i}`,...h},'Kanaldagi postni ko‘rish'),
-  el('small',null,(x.z?'':`${x.p.length?'Narx':'Tovar'} ${x.d.split('-').reverse().join('.')} kungi e’londan.${x.d<String(new Date().getFullYear())?' Hozirgi narxi boshqa bo‘lishi mumkin.':''} `)+'Bor-yo‘qligini sotuvchidan so‘rang.'))));
+  el('small',null,(!x.z&&x.p.length&&x.d<String(new Date().getFullYear())?'Hozirgi narxi boshqa bo‘lishi mumkin. ':'')+'Bor-yo‘qligini sotuvchidan so‘rang.'))));
  if(!$('oyna').open)$('oyna').showModal();$('oyna').scrollTop=0;orqaTugma()}
 function orqaTugma(){const b=tg()?.initData&&tg().BackButton;if(b)$('oyna').open||bolim!==null?b.show():b.hide()}
 $('oyna').onclick=e=>{if(e.target===$('oyna'))$('oyna').close()};$('oyna').onclose=orqaTugma;
 $('q').oninput=()=>{clearTimeout(taymer);taymer=setTimeout(()=>{if($('q').value.trim())bolim=null;chiz()},180)};
-for(const i of['narx','yil','tartib'])$(i).onchange=chiz;$('orqa').onclick=()=>tanla(null);
-$('logo').onclick=()=>{for(const i of['q','narx','yil','tartib'])$(i).value='';tanla(null)};
+for(const i of['narx','tartib'])$(i).onchange=chiz;$('orqa').onclick=()=>tanla(null);
+$('logo').onclick=()=>{for(const i of['q','narx','tartib'])$(i).value='';tanla(null)};
 fetch('katalog.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
  B=d.bolimlar;T=d.tovarlar;for(const x of T){x.kk=norm(x.k);x.h=norm(`${x.n} ${B[x.c].n} ${B[x.c].g} ${x.k} ${x.t}`)}
- guruh=B[0]?.g;$('yil').append(...[...new Set(T.map(x=>x.d.slice(0,4)))].sort().reverse().map(y=>el('option',{value:y},y+'-yil')));$('sarlavha').hidden=false;chiz();
+ guruh=B[0]?.g;$('sarlavha').hidden=false;chiz();
  // havola: ?t=58750 yoki Telegram startapp=58750
  const id=+(new URLSearchParams(location.search).get('t')||tg()?.initDataUnsafe?.start_param),x=id&&T.find(v=>v.i===id);if(x)och(x)
 }).catch(e=>{console.error(e);$('holat').textContent='Katalog yuklanmadi. Internetni tekshirib, sahifani yangilang.'});
