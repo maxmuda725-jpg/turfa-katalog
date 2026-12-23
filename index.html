@@ -3,123 +3,145 @@
 <head>
 <meta charset="utf-8">
 <title>TUR-FA sovg‘alar katalogi</title>
-<meta name="description" content="TUR-FA sovg‘alar olami, Qo‘qon: vaza, termos, soat, chiroq, gul, seyf va boshqa sovg‘alar bo‘limlarga ajratilgan. Rasmi, narxi va kodi bilan.">
+<meta name="description" content="TUR-FA sovg‘alar olami, Qo‘qon: vaza, termos, bakal, soat, sham, gul, seyf va boshqa sovg‘alar bo‘limlarga ajratilgan. Rasmi, narxi va kodi bilan.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#a80f3a">
 <meta property="og:title" content="TUR-FA sovg‘alar katalogi">
 <meta property="og:description" content="Sovg‘alar bo‘limlar bo‘yicha: rasmi, narxi va kodi bilan.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a80f3a'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&display=swap">
 <style>
-body{margin:0}[hidden]{display:none!important}
-.kat{--anor:#a80f3a;--pushti:#ffe6ec;--siyoh:#24090f;--kul:#75545c;color-scheme:light;min-height:100vh;background:#fff;color:var(--siyoh);font:16px/1.4 Onest,system-ui,sans-serif}
-.kat *{box-sizing:border-box;min-width:0}
-.kat button,.kat input,.kat select{font:inherit;color:inherit}
-.kat button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
-.kat :focus-visible{outline:3px solid #ffb300;outline-offset:2px}
-.kat header,.kat main{padding-inline:max(16px,calc((100% - 1200px)/2))}
-.kat header{background:var(--anor);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 16px;padding-top:14px;padding-bottom:4px}
-.kat h1{font-size:24px;font-weight:800;line-height:1.1;margin:0}
-.kat header a{color:#fff;text-decoration:none;font-weight:600}
-.kat .qidir{position:sticky;top:0;z-index:5;background:var(--anor);padding:10px max(16px,calc((100% - 1200px)/2)) 12px}
-.kat .qidir input{width:100%;height:46px;border:0;border-radius:12px;padding:0 14px;background:#fff}
-.kat main{padding-top:16px;padding-bottom:48px}
-.kat .guruhlar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.kat .guruhlar button{min-height:44px;padding:0 14px;border:1px solid #ecc9d2;border-radius:10px;font-weight:600}
-.kat .guruhlar button[aria-pressed=true]{background:var(--anor);border-color:var(--anor);color:#fff}
-.kat .qator{flex-wrap:nowrap;overflow-x:auto;padding:4px 0}
-.kat .qator button{flex:none}
-.kat .bolimlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:26px}
-.kat .bolimlar button{background:var(--pushti);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.kat img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--pushti)}
-.kat .bolimlar b{padding:8px;font-size:14px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}
-.kat .orqa{min-height:44px;color:var(--anor);font-weight:600}
-.kat .sarlavha{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
-.kat h2{flex:1 1 100%;font-size:24px;font-weight:800;line-height:1.1;margin:0}
-.kat select{flex:1 1 140px;max-width:240px;height:44px;border:1px solid #ecc9d2;border-radius:10px;background:#fff;padding:0 10px}
-.kat .tovarlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:26px 16px;align-items:start}
-.kat .tovar img{border-radius:14px}
-.kat .tovar{width:100%}
-.kat .tovar small{display:block;font-size:17px;font-weight:600;color:var(--siyoh)}
-.kat .tovar b{display:block;color:var(--anor);font-size:24px;line-height:1.2;font-weight:800;margin-top:7px}
-.kat .tovar span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.25}
-.kat small{color:var(--kul);font-size:13px;overflow-wrap:anywhere}
-.kat .xabar{text-align:center;color:var(--kul);padding:32px 0}
-.kat dialog{margin:auto;border:0;padding:0;border-radius:18px;width:min(1000px,calc(100vw - 16px));max-height:96dvh;overflow:auto;background:#fff;color:var(--siyoh)}
-.kat dialog::backdrop{background:#000a}
-.kat .ich{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));position:relative}
-.kat .ich>img{height:auto;aspect-ratio:auto;max-height:78dvh;align-self:center;object-fit:contain;background:#fff}
-.kat .ich>div{padding:18px;display:flex;flex-direction:column;gap:8px}
-.kat .yop{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0004;font-size:26px;line-height:44px;text-align:center;z-index:1}
-.kat h3{font-size:22px;font-weight:800;line-height:1.15;margin:0;overflow-wrap:anywhere}
-.kat .ich strong{color:var(--anor);font-size:24px}
-.kat .ich p{margin:0}
-.kat pre{white-space:pre-wrap;font:inherit;font-size:15px;color:var(--kul);margin:0;overflow-wrap:anywhere}
-.kat .asosiy,.kat .ikkinchi{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-weight:600;text-decoration:none}
-.kat .asosiy{background:var(--anor);color:#fff}
-.kat .ikkinchi{color:var(--anor);border:1px solid #ecc9d2;min-height:44px}
+:root{--anor:#a80f3a;--toq:#5e0720;--pushti:#ffe6ec;--siyoh:#24090f;--kul:#75545c;--chiziq:#ecc9d2;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--siyoh);font:16px/1.4 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}img{display:block;width:100%;object-fit:cover;background:var(--pushti)}
+.w{padding-inline:max(16px,calc((100% - 1240px)/2))}
+#tepa{background:var(--anor);color:#fff;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding-top:22px;padding-bottom:6px}
+#tepa h1{margin:0;font-size:clamp(44px,13vw,96px);line-height:.9;font-weight:900;letter-spacing:-.04em}
+#tepa p{margin:8px 0 0;font-size:16px}#tepa a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border:1px solid #fff8;border-radius:12px;padding:0 14px}
+#panel{position:sticky;top:0;z-index:5;background:var(--anor);padding-block:10px 12px;display:flex;gap:8px}
+#panel>button{flex:none;width:48px;height:50px;border-radius:14px;background:#fff2;color:#fff;font-size:24px;text-align:center}
+.maydon{flex:1;position:relative}.maydon input{width:100%;height:50px;border:0;border-radius:14px;padding:0 48px 0 46px;background:#fff;font-size:17px;appearance:none}
+.maydon input::-webkit-search-cancel-button{display:none}
+.maydon svg{position:absolute;left:14px;top:14px;width:22px;height:22px;stroke:var(--anor);fill:none;stroke-width:2.6;stroke-linecap:round;pointer-events:none}
+.maydon button{position:absolute;right:2px;top:2px;width:46px;height:46px;text-align:center;font-size:24px;color:var(--kul)}
+main{padding-block:16px 56px}
+h2{font-size:clamp(28px,7vw,44px);font-weight:900;letter-spacing:-.025em;line-height:1.02;margin:0}
+.son{color:var(--kul);margin:4px 0 14px}
+.tez{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:3px 16px;scrollbar-width:none}
+.tez button,.ich button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;background:var(--pushti);font-weight:600}
+.plit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:10px;margin-bottom:34px}
+.plit button{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--toq);color:#fff;isolation:isolate}
+.plit img{position:absolute;inset:0;height:100%;z-index:-1;transition:transform .35s}
+.plit button::after{content:'';position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(#5e072000,#4a0519f0 72%)}
+.plit span{position:absolute;inset:auto 12px 12px}.plit b{display:block;font-size:clamp(18px,5vw,23px);font-weight:800;line-height:1.08;overflow-wrap:break-word}
+.plit small{font-size:14px}
+@media(hover:hover){.plit button:hover img{transform:scale(1.05)}}
+.ich{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ich button[aria-pressed=true]{background:var(--anor);color:#fff}.ich small{font-weight:400;font-size:13px}
+.topildi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px;margin-bottom:22px}
+.topildi button{display:flex;align-items:center;gap:12px;background:var(--pushti);border-radius:14px;padding:6px;font-weight:600}
+.topildi img{width:58px;height:58px;border-radius:10px;flex:none}.topildi small{display:block;font-weight:400;color:var(--kul)}
+.sara{display:flex;gap:8px;margin-bottom:16px}select{flex:1 1 0;max-width:250px;height:46px;border:1px solid var(--chiziq);border-radius:12px;background:#fff;padding:0 10px}
+#tovarlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:28px 16px;align-items:start}
+.tovar img{aspect-ratio:1;border-radius:18px}.tovar b{display:block;color:var(--anor);font-size:27px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-top:9px}
+.tovar strong{display:block;font-size:18px;font-weight:600}.tovar span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;color:var(--kul);line-height:1.3}
+.xabar{color:var(--kul);padding:26px 0;margin:0;text-align:center}
+#tepaga{position:fixed;right:16px;bottom:18px;width:52px;height:52px;border-radius:50%;background:var(--anor);color:#fff;font-size:24px;text-align:center;box-shadow:0 3px 14px #24090f55;z-index:4}
+dialog{margin:auto;border:0;padding:0;border-radius:20px;width:min(1000px,calc(100vw - 16px));max-height:96dvh;overflow:auto;background:#fff;color:var(--siyoh)}dialog::backdrop{background:#24090fd9}
+.oy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));position:relative}.oy>img{max-height:78dvh;object-fit:contain;align-self:center;background:#fff}
+.oy>div{padding:18px;display:flex;flex-direction:column;gap:8px}.oy h3{font-size:20px;font-weight:600;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.oy strong{color:var(--anor);font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1.05}.oy p{margin:0;font-size:19px;font-weight:600}
+pre{white-space:pre-wrap;font:inherit;font-size:15px;color:var(--kul);margin:0;overflow-wrap:anywhere}.oy small{color:var(--kul)}
+.yop{position:sticky;top:8px;margin:8px 8px -54px auto;display:block;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 1px 8px #0005;font-size:26px;text-align:center;z-index:2}
+.oy a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-weight:600;text-decoration:none;color:var(--anor);border:1px solid var(--chiziq)}.oy a.asosiy{background:var(--anor);color:#fff;border:0;font-size:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="kat">
-<header><button class="logo" id="logo"><h1>TUR-FA sovg‘alar olami</h1></button><a href="tel:+998888330077">+998 88 833 00 77</a></header>
-<div class="qidir"><input id="q" type="search" placeholder="Tovar nomi yoki kodi" aria-label="Qidirish" autocomplete="off"></div>
-<main>
-<p class="xabar" id="holat" role="status">Yuklanmoqda…</p>
-<div id="bosh" hidden><nav class="guruhlar" id="guruhlar" aria-label="Guruhlar"></nav><section class="bolimlar" id="bolimlar"></section></div>
-<div id="ichki" hidden><button class="orqa" id="orqa">← Barcha bo‘limlar</button><nav class="guruhlar qator" id="qator"></nav></div>
-<div class="sarlavha" id="sarlavha" hidden><h2 id="nom"></h2>
-<select id="narx" aria-label="Narx"><option value="">Har qanday narx</option><option value="0-20000">20 000 gacha</option><option value="20000-50000">20 000 – 50 000</option><option value="50000-100000">50 000 – 100 000</option><option value="100000-300000">100 000 – 300 000</option><option value="300000-99999999">300 000 dan yuqori</option></select>
-<select id="tartib" aria-label="Tartib"><option value="">Avval yangilari</option><option value="arzon">Avval arzonlari</option><option value="qimmat">Avval qimmatlari</option></select></div>
-<section class="tovarlar" id="tovarlar"></section><div id="oxir"></div>
+<header id="tepa" class="w"><div><h1>TUR-FA</h1><p>Sovg‘alar olami, Qo‘qon</p></div><a href="tel:+998888330077">+998 88 833 00 77</a></header>
+<div id="panel" class="w"><button id="orqa" aria-label="Orqaga" hidden>←</button><div class="maydon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nomi yoki kodi: vaza, 26-3-18" aria-label="Qidirish"><button id="tozala" aria-label="Tozalash" hidden>×</button></div></div>
+<main class="w">
+<p class="xabar" id="yuk" role="status">Yuklanmoqda…</p>
+<div id="bosh" hidden><div class="tez" id="tez"></div><section class="plit" id="plit" aria-label="Bo‘limlar"></section></div>
+<div id="sar" hidden><h2 id="nom"></h2><p class="son" id="son" role="status"></p></div>
+<nav class="ich" id="ich" aria-label="Ichki bo‘limlar" hidden></nav>
+<section class="topildi" id="topildi" aria-label="Mos bo‘limlar" hidden></section>
+<div class="sara" id="sara" hidden><select id="narx" aria-label="Narx"><option value="">Har qanday narx</option><option value="0-20000">20 000 gacha</option><option value="20000-50000">20 000 – 50 000</option><option value="50000-100000">50 000 – 100 000</option><option value="100000-300000">100 000 – 300 000</option><option value="300000-99999999">300 000 dan yuqori</option></select><select id="tartib" aria-label="Tartib"><option value="">Avval yangilari</option><option value="arzon">Avval arzonlari</option><option value="qimmat">Avval qimmatlari</option></select></div>
+<section id="tovarlar" aria-label="Tovarlar"></section><div id="oxir"></div>
 </main>
+<button id="tepaga" aria-label="Tepaga qaytish" hidden>↑</button>
 <dialog id="oyna" aria-label="Tovar"></dialog>
-</div>
 <script>
 {
-const $=i=>document.getElementById(i),SOTUVCHI='TUR_FA_0077',KANAL='Sovgalar_optom_quqon',QADAM=40;
+const $=i=>document.getElementById(i),SOTUVCHI='TUR_FA_0077',KANAL='Sovgalar_optom_quqon',QADAM=24;
 const el=(t,a,...c)=>{const e=document.createElement(t);for(const k in a||{})k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...c.filter(x=>x));return e};
-const KIRILL={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'s',ъ:'',ы:'i',э:'e',ў:'o',қ:'q',ғ:'g',ҳ:'h',ь:'',ж:'j',ч:'ch',ш:'sh',ю:'yu',я:'ya',ё:'yo'};
-const norm=s=>s.toLowerCase().replace(/[\u0400-\u04ff]/g,c=>KIRILL[c]??c).replace(/['‘’ʻʼ`´]/g,'');
+const KIRILL={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'s',ъ:'',ы:'i',э:'e',ў:'o',қ:'q',ғ:'g',ҳ:'h',ь:'',ж:'j',ч:'ch',ш:'sh',щ:'sh',ю:'yu',я:'ya',ё:'yo'};
+// Bir tovar kanalda har xil yozilgan: qidiruvda hammasi bitta so'zga keltiriladi
+const BIR=[[/\bb[ri]*l[ao][kg]|\bbri?e?lo[kg]|\bbiril[ao][kg]|\bbril[ao][kg]/g,'brelok'],[/\b(shag[ao]m|sha?m(?=lar|don|i|\b)|svech\w*)/g,'sham'],[/\b(m[iy]+[ay]*[xh]k?iy?|myakiy|mexkiy|plush\w*|yumsh[ao]q)/g,'yumshoq'],[/\bchas[iy]?\b/g,'soat'],[/\b(b[oa]kal|krujka|krushka|kruzhka|chashka)/g,'bakal'],[/\bterm[uo]s/g,'termos'],[/\bakr[eiy]l/g,'akril'],[/\bkitay\w*/g,'xitoy'],[/\buvlaj\w*/g,'uvlajnitel'],[/\b(pad|pod)ar[io]*ch\w*/g,'podarichniy'],[/\bsteklan\w*/g,'shisha'],[/\belekt?r[oi]n\w*|\belikt?ron\w*|\belktron\w*/g,'elektron'],[/\bt[ao]sb[ei]x?\w*/g,'tasbex'],[/\bj[oa]yn[oa]m[oa]z/g,'joynamoz'],[/\bfalga/g,'folga'],[/\bigrush\w*/g,'oyinchoq'],[/\bkar[ao]bka/g,'quti'],[/\bkarob/g,'quti'],[/\bs[ao]mka/g,'sumka'],[/\bpech[oe]n\w*/g,'pecheniy'],[/\bdarax?t/g,'daraxt'],[/\bs[uo]v[gq]a/g,'sovga'],[/\bsvet[ie]l?n\w*|\bsvitil\w*/g,'chiroq']];
+const norm=s=>{s=s.toLowerCase().replace(/[\u0400-\u04ff]/g,c=>KIRILL[c]??c).replace(/['‘’ʻʼ`´]/g,'').replace(/h/g,(m,i,a)=>/[sc]/.test(a[i-1]||'')?'h':'x');for(const[a,b]of BIR)s=s.replace(new RegExp(a.source.replace(/(?<![sc\[])h/g,'x'),'g'),b);return s};
+const bol=s=>s.replace(/(\p{L}{3,}?)(lar|lari|larim)$/u,'$1');
 const son=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' '),narx=x=>!x.p.length?'Narxini so‘rang':x.p.length>1?`${son(x.p[0])} – ${son(x.p.at(-1))} so‘m`:son(x.p[0])+' so‘m';
 const rasm=(i,alt='')=>el('img',{src:`i/${i}.webp`,alt,loading:'lazy',decoding:'async'}),tg=()=>window.Telegram?.WebApp;
-let B=[],T=[],guruh='',bolim=null,royxat=[],soni=0,taymer;
+let B=[],G=[],T=[],SOZ=[],g=null,b=null,royxat=[],soni=0,taymer,oldingi='';
 
-function tanla(c){bolim=c;if(c!==null)guruh=B[c].g;chiz();scrollTo(0,0)}
-function chiz(){
- const soz=norm($('q').value).split(/\s+/).filter(Boolean),o=$('narx').value,t=$('tartib').value,[a,b]=(o||'0-0').split('-').map(Number),bosh=bolim===null&&!soz.length&&!o&&!t;
- royxat=T.filter(x=>(bolim===null||x.c===bolim)&&(!o||x.p.length&&x.p[0]>=a&&x.p[0]<=b)&&soz.every(w=>/^\d[\d-]*$/.test(w)?x.kk.startsWith(w)||(w.length>2&&x.kk.includes(w)):x.h.includes(w)));
- if(t==='arzon')royxat.sort((x,z)=>(x.p[0]??1e12)-(z.p[0]??1e12));if(t==='qimmat')royxat.sort((x,z)=>(z.p[0]??0)-(x.p[0]??0));
- $('bosh').hidden=!bosh;$('ichki').hidden=bolim===null;
- if(bosh){$('guruhlar').replaceChildren(...[...new Set(B.map(b=>b.g))].map(g=>el('button',{'aria-pressed':g===guruh,onclick:()=>{guruh=g;chiz()}},g)));
-  $('bolimlar').replaceChildren(...B.map((b,c)=>b.g===guruh&&el('button',{onclick:()=>tanla(c)},rasm(b.r),el('b',null,b.n))).filter(Boolean))}
- if(bolim!==null){$('qator').replaceChildren(...B.map((b,c)=>b.g===guruh&&el('button',{'aria-pressed':c===bolim,onclick:()=>tanla(c)},b.n)).filter(Boolean));
-  const q=$('qator'),j=q.querySelector('[aria-pressed=true]');q.scrollLeft=j.offsetLeft-q.offsetLeft-16}
- $('nom').textContent=bosh?'Yangi kelganlar':bolim!==null?B[bolim].n:'Topilgan tovarlar';
- $('holat').hidden=!!royxat.length;$('holat').textContent='Hech narsa topilmadi. Qisqaroq so‘z yoki kod yozib ko‘ring.';
+// ---- manzil: #g/Vazalar, #b/Shisha vazalar, #q/vaza. Telefonning "orqaga" tugmasi shu tufayli ishlaydi
+const yol=(h,almash)=>{if(('#'+h)===location.hash||(!h&&!location.hash))return ochish();almash?(history.replaceState(null,'',h?'#'+h:location.pathname+location.search),ochish()):h?location.hash=h:(history.pushState(null,'',location.pathname+location.search),ochish())};
+const hG=x=>'g/'+encodeURIComponent(x.n),hB=x=>'b/'+encodeURIComponent(x.n);
+function ochish(){if(!B.length)return;let[t,v='']=location.hash.slice(1).split('/');try{v=decodeURIComponent(v)}catch{v=''}
+ b=t==='b'?B.find(x=>x.n===v)||null:null;g=b?G.find(x=>x.n===b.g):t==='g'?G.find(x=>x.n===v)||null:null;const s=t==='q'?v:'';if($('q').value.trim()!==s)$('q').value=s;
+ if($('oyna').open)$('oyna').close();chiz();const y=joy[location.hash];if(y)while(document.body.scrollHeight<y+innerHeight&&soni<royxat.length)yana();scrollTo(0,y||0)}
+const joy={};addEventListener('scroll',()=>{clearTimeout(joy.t);const h=location.hash;joy.t=setTimeout(()=>{if(h===location.hash)joy[h]=scrollY},120);$('tepaga').hidden=scrollY<1400},{passive:true});
+
+// ---- qidiruv: nom, bo'lim va tavsif; topilmasa bitta harf xatosi kechiriladi
+const uzoq=(a,c)=>{if(Math.abs(a.length-c.length)>1)return 9;let p=Array.from({length:c.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=c.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==c[j-1]));p=q}return p[c.length]};
+const kod=w=>/^\d[\d-]*$/.test(w);
+function qidir(s){let w=norm(s).split(/[^\p{L}\d-]+/u).filter(Boolean).map(bol);if(!w.length)return null;
+ const sina=w=>T.map(x=>{let o=0;for(const z of w){const v=kod(z)?x.kk===z?9:x.kk.startsWith(z)?7:z.length>2&&x.kk.includes(z)?3:x.nn.includes(z)?1:0:x.nn.includes(z)?6:x.bb.includes(z)?4:x.h.includes(z)?1:0;if(!v)return null;o+=v}return[x,o]}).filter(Boolean);
+ let r=sina(w),tuz='';if(!r.length){const y=w.map(z=>kod(z)||z.length<4||T.some(x=>x.h.includes(z))?z:SOZ.find(c=>uzoq(z,c)<2)||z);if(y.join()!==w.join()){r=sina(y);if(r.length){tuz=y.join(' ');w=y}}}
+ const bl=[];for(const x of G)if(w.every(z=>x.q.includes(z)))bl.push([x,hG(x)]);for(const x of B)if(!G.some(y=>y.n===x.n)&&w.every(z=>x.q.includes(z)))bl.push([x,hB(x)]);
+ return{r:r.sort((x,y)=>y[1]-x[1]||y[0].i-x[0].i).map(x=>x[0]),bl:bl.slice(0,9),tuz}}
+
+function chiz(){const s=$('q').value.trim(),k=s?qidir(s):null,o=$('narx').value,t=$('tartib').value,[a,c]=(o||'0-0').split('-').map(Number),bosh=!s&&!g;
+ $('tozala').hidden=!$('q').value;$('orqa').hidden=bosh;$('tepa').hidden=!bosh;$('bosh').hidden=!bosh;$('yuk').hidden=true;
+ let r=k?k.r:b?T.filter(x=>B[x.c]===b):g?T.filter(x=>B[x.c].g===g.n):T;
+ if(o)r=r.filter(x=>x.p.length&&x.p[0]>=a&&x.p[0]<=c);if(t)r=[...r].sort((x,y)=>t==='arzon'?(x.p[0]??1e12)-(y.p[0]??1e12):(y.p[0]??0)-(x.p[0]??0));royxat=r;
+ $('sar').hidden=$('sara').hidden=false;$('nom').textContent=bosh?'Yangi kelganlar':k?s:g.n;$('son').textContent=r.length?`${son(r.length)} ta tovar`+(k?.tuz?` («${k.tuz}» bo‘yicha)`:''):'Hech narsa topilmadi. Qisqaroq so‘z yoki kodning boshini yozib ko‘ring.';
+ const ich=!k&&g?B.filter(x=>x.g===g.n):[];$('ich').hidden=ich.length<2;
+ if(ich.length>1)$('ich').replaceChildren(el('button',{'aria-pressed':!b,onclick:()=>yol(hG(g),1)},'Hammasi'),...ich.map(x=>el('button',{'aria-pressed':x===b,onclick:()=>yol(hB(x),1)},x.n+' ',el('small',null,son(x.s)))));
+ const bl=k?.bl||[];$('topildi').hidden=!bl.length;$('topildi').replaceChildren(...bl.map(([x,h])=>el('button',{onclick:()=>yol(h)},rasm(x.r),el('span',null,x.n,el('small',null,son(x.s)+' ta tovar')))));
  $('tovarlar').replaceChildren();soni=0;yana();orqaTugma()}
-function yana(){if(soni>=royxat.length&&soni)return;
- $('tovarlar').append(...royxat.slice(soni,soni+=QADAM).map(x=>el('button',{class:'tovar',onclick:()=>och(x)},rasm(x.i,x.n),el('b',null,narx(x)),x.k&&el('small',null,'Kod: '+x.k),el('span',null,x.n))));
+function yana(){if(soni>=royxat.length)return;$('tovarlar').append(...royxat.slice(soni,soni+=QADAM).map(x=>el('button',{class:'tovar',onclick:()=>och(x)},rasm(x.i,x.n),el('b',null,narx(x)),x.k&&el('strong',null,'Kod: '+x.k),el('span',null,x.n))));
  kuzat.unobserve($('oxir'));if(soni<royxat.length)kuzat.observe($('oxir'))}
-const kuzat=new IntersectionObserver(e=>e.at(-1).isIntersecting&&yana(),{rootMargin:'800px'});
+const kuzat=new IntersectionObserver(e=>e.at(-1).isIntersecting&&yana(),{rootMargin:'1200px'});
+
 const tgOch=e=>{if(tg()?.initData){e.preventDefault();tg().openTelegramLink(e.currentTarget.href)}};
 function och(x){const xat=`Assalomu alaykum! Shu tovar bormi?\n${x.n}${x.k?`\nKod: ${x.k}`:''}${x.p.length?`\nNarxi: ${narx(x)}`:''}\nhttps://t.me/${KANAL}/${x.i}`,h={target:'_blank',rel:'noopener noreferrer',onclick:tgOch};
- $('oyna').replaceChildren(el('div',{class:'ich'},el('button',{class:'yop','aria-label':'Yopish',onclick:()=>$('oyna').close()},'×'),rasm(x.i,x.n),el('div',null,el('h3',null,x.n),el('strong',null,narx(x)),x.k&&el('p',null,'Kod: '+x.k),el('pre',null,x.t),
-  el('a',{class:'asosiy',href:`https://t.me/${SOTUVCHI}?text=${encodeURIComponent(xat)}`,...h},'Sotuvchiga yozish'),el('a',{class:'ikkinchi',href:`https://t.me/${KANAL}/${x.i}`,...h},'Kanaldagi postni ko‘rish'),
+ $('oyna').replaceChildren(el('button',{class:'yop','aria-label':'Yopish',onclick:()=>$('oyna').close()},'×'),el('div',{class:'oy'},rasm(x.i,x.n),el('div',null,el('strong',null,narx(x)),x.k&&el('p',null,'Kod: '+x.k),el('h3',null,x.n),
+  el('a',{class:'asosiy',href:`https://t.me/${SOTUVCHI}?text=${encodeURIComponent(xat)}`,...h},'Sotuvchiga yozish'),el('a',{href:`https://t.me/${KANAL}/${x.i}`,...h},'Kanaldagi postni ko‘rish'),el('pre',null,x.t),
   el('small',null,(!x.z&&x.p.length&&x.d<String(new Date().getFullYear())?'Hozirgi narxi boshqa bo‘lishi mumkin. ':'')+'Bor-yo‘qligini sotuvchidan so‘rang.'))));
  if(!$('oyna').open)$('oyna').showModal();$('oyna').scrollTop=0;orqaTugma()}
-function orqaTugma(){const b=tg()?.initData&&tg().BackButton;if(b)$('oyna').open||bolim!==null?b.show():b.hide()}
+function orqaga(){$('oyna').open?$('oyna').close():$('q').value&&oldingi?yol(oldingi.slice(1),1):b?yol(hG(g),1):yol('')}
+function orqaTugma(){const k=tg()?.initData&&tg().BackButton;if(k)$('oyna').open||location.hash?k.show():k.hide()}
 $('oyna').onclick=e=>{if(e.target===$('oyna'))$('oyna').close()};$('oyna').onclose=orqaTugma;
-$('q').oninput=()=>{clearTimeout(taymer);taymer=setTimeout(()=>{if($('q').value.trim())bolim=null;chiz()},180)};
-for(const i of['narx','tartib'])$(i).onchange=chiz;$('orqa').onclick=()=>tanla(null);
-$('logo').onclick=()=>{for(const i of['q','narx','tartib'])$(i).value='';tanla(null)};
+$('q').oninput=()=>{$('tozala').hidden=!$('q').value;clearTimeout(taymer);taymer=setTimeout(()=>{const s=$('q').value.trim(),qb=location.hash.startsWith('#q/');if(!s)return qb&&yol(oldingi.slice(1),1);if(!qb)oldingi=location.hash;const h='#q/'+encodeURIComponent(s);history[qb?'replaceState':'pushState'](null,'',h);chiz();scrollTo(0,0)},160)};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};$('tozala').onclick=()=>{$('q').value='';$('q').oninput();$('q').focus()};
+$('narx').onchange=$('tartib').onchange=chiz;$('orqa').onclick=orqaga;$('tepaga').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+addEventListener('popstate',ochish);history.scrollRestoration='manual';
+
 fetch('katalog.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
- B=d.bolimlar;T=d.tovarlar;for(const x of T){x.kk=norm(x.k);x.h=norm(`${x.n} ${B[x.c].n} ${B[x.c].g} ${x.k} ${x.t}`)}
- guruh=B[0]?.g;$('sarlavha').hidden=false;chiz();
+ B=d.bolimlar;T=d.tovarlar;for(const x of B)x.s=0;for(const x of T)B[x.c].s++;
+ G=[...new Set(B.map(x=>x.g))].map(n=>{const l=B.filter(x=>x.g===n);return{n,r:l[0].r,s:l.reduce((a,x)=>a+x.s,0),q:norm(n)}});for(const x of B){x.q=norm(x.n);x.m=x.q+(/ va /.test(x.g)?'':' '+norm(x.g))}
+ const soz=new Map();for(const x of T){x.kk=norm(x.k);x.nn=norm(x.n);x.bb=B[x.c].m;x.h=norm(`${x.n} ${x.k} ${x.t}`)+' '+x.bb;for(const z of (x.nn+' '+x.bb).split(/[^\p{L}]+/u))if(z.length>3)soz.set(z,(soz.get(z)||0)+1)}
+ SOZ=[...soz].filter(x=>x[1]>2).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
+ $('plit').replaceChildren(...G.map(x=>el('button',{onclick:()=>yol(hG(x))},rasm(x.r),el('span',null,el('b',null,x.n),el('small',null,son(x.s)+' ta')))));
+ $('tez').replaceChildren(...['Shisha vazalar','Devor soatlari','Sun‘iy gullar','Seyflar','Kopilkalar','Stol lampalari','Statuetkalar','Kundalik naborlari'].map(n=>B.find(x=>x.n===n)).filter(Boolean).map(x=>el('button',{onclick:()=>yol(hB(x))},x.n)));
+ ochish();
  // havola: ?t=58750 yoki Telegram startapp=58750
  const id=+(new URLSearchParams(location.search).get('t')||tg()?.initDataUnsafe?.start_param),x=id&&T.find(v=>v.i===id);if(x)och(x)
-}).catch(e=>{console.error(e);$('holat').textContent='Katalog yuklanmadi. Internetni tekshirib, sahifani yangilang.'});
-const s=el('script',{src:'https://telegram.org/js/telegram-web-app.js',onload:()=>{const w=tg();if(!w?.initData)return;w.ready();w.expand();w.BackButton.onClick(()=>$('oyna').open?$('oyna').close():tanla(null));orqaTugma()}});document.head.append(s);
+}).catch(e=>{console.error(e);$('yuk').hidden=false;$('yuk').textContent='Katalog yuklanmadi. Internetni tekshirib, sahifani yangilang.'});
+document.head.append(el('script',{src:'https://telegram.org/js/telegram-web-app.js',onload:()=>{const w=tg();if(!w?.initData)return;w.ready();w.expand();w.BackButton.onClick(orqaga);orqaTugma()}}));
 }
 </script>
 </body>
