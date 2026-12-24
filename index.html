@@ -59,6 +59,8 @@ pre{white-space:pre-wrap;font:inherit;font-size:15px;color:var(--kul);margin:0;o
 .yop{position:sticky;top:8px;margin:8px 8px -54px auto;display:block;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 1px 8px #0005;font-size:26px;text-align:center;z-index:2}
 .oy a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-weight:600;text-decoration:none;color:var(--anor);border:1px solid var(--chiziq)}.oy a.asosiy{background:var(--anor);color:#fff;border:0;font-size:18px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dk{display:grid;gap:8px;padding:12px;border-radius:14px;background:#ffe3e8;margin:8px 0}.dk label{display:grid;gap:3px;font-size:13px}.dk input{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:1px solid #d9a3b0;border-radius:10px;background:#fff;color:inherit}.dk .ik{display:grid;grid-template-columns:1fr 2fr;gap:8px}.dk p{margin:0}
+#dkb{position:sticky;top:0;z-index:9;background:#24090f;color:#fff;text-align:center;font-size:13px;padding:6px}
 </style>
 </head>
 <body>
@@ -121,8 +123,14 @@ function yana(){if(soni>=royxat.length)return;$('tovarlar').append(...royxat.sli
 const kuzat=new IntersectionObserver(e=>e.at(-1).isIntersecting&&yana(),{rootMargin:'1200px'});
 
 const tgOch=e=>{if(tg()?.initData){e.preventDefault();tg().openTelegramLink(e.currentTarget.href)}};
+// ---- do'konchi rejimi: faqat #dokon/<kalit> maxfiy havolasi bilan yoqiladi, kalit shu telefonda saqlanadi va bu faylda yo'q
+let DK='';{const m=location.hash.match(/^#dokon\/([0-9a-f]{32})$/);try{DK=localStorage.getItem('dokon')||''}catch{}if(m){DK=m[1];try{localStorage.setItem('dokon',DK)}catch{}history.replaceState(null,'',location.pathname+location.search)}if(!/^[0-9a-f]{32}$/.test(DK))DK='';if(DK)document.body.prepend(el('div',{id:'dkb'},'Do‘konchi rejimi: tovarni oching va shtrix-kod chiqaring'))}
+function dokon(x){const kir=(id,v,nom,mode)=>{const i=el('input',{id,inputmode:mode,autocomplete:'off'});i.value=v;i.oninput=yang;return[i,el('label',null,nom,i)]},tug=el('a',{class:'asosiy',id:'dkq',target:'_blank',rel:'noopener'}),ogoh=el('p',{role:'status'});
+ function yang(){const n=Math.min(999,Math.max(0,parseInt(s.value)||0)),k=b.value.trim(),p=+n1.value.replace(/\D/g,'')||0,ok=/^[\x21-\x7e]{4,40}$/.test(k);ogoh.textContent=!k?'Shtrix-kodi qo‘yilmagan. Tovardagi yoki Billz’dagi kodni yozing.':!ok?'Shtrix-kod noto‘g‘ri.':!n?'Sonini yozing.':'Narx kanaldan olingan. Kassada boshqacha bo‘lsa, to‘g‘rilang.';
+  if(ok&&n){tug.href='yorliq.html#s.'+DK+'.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([[x.n.slice(0,60),x.k,k,p?[p]:[],n]])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}else tug.removeAttribute('href');tug.style.opacity=ok&&n?1:.45;tug.textContent=`Do‘kon printeriga: ${n} ta`}
+ const [s,sl]=kir('dks','1','Nechta','numeric'),[n1,nl]=kir('dkn',x.p.length?String(x.p[0]).replace(/\B(?=(\d{3})+$)/g,' '):'','Yorliqdagi narx','numeric'),[b,bl]=kir('dkk',x.sh||'','Shtrix-kod','text');s.onfocus=()=>s.select();yang();return el('div',{class:'dk'},el('div',{class:'ik'},sl,nl),bl,tug,ogoh)}
 function och(x){const xat=`Assalomu alaykum! Shu tovar bormi?\n${x.n}${x.k?`\nKod: ${x.k}`:''}${x.p.length?`\nNarxi: ${narx(x)}`:''}\nhttps://t.me/${KANAL}/${x.i}`,h={target:'_blank',rel:'noopener noreferrer',onclick:tgOch};
- $('oyna').replaceChildren(el('button',{class:'yop','aria-label':'Yopish',onclick:()=>$('oyna').close()},'×'),el('div',{class:'oy'},rasm(x.i,x.n),el('div',null,el('strong',null,narx(x)),x.k&&el('p',null,'Kod: '+x.k),x.sh&&el('p',null,'Shtrix-kod: '+x.sh),el('h3',null,x.n),
+ $('oyna').replaceChildren(el('button',{class:'yop','aria-label':'Yopish',onclick:()=>$('oyna').close()},'×'),el('div',{class:'oy'},rasm(x.i,x.n),el('div',null,el('strong',null,narx(x)),x.k&&el('p',null,'Kod: '+x.k),!DK&&x.sh&&el('p',null,'Shtrix-kod: '+x.sh),DK&&dokon(x),el('h3',null,x.n),
   el('a',{class:'asosiy',href:`https://t.me/${SOTUVCHI}?text=${encodeURIComponent(xat)}`,...h},'Sotuvchiga yozish'),el('a',{href:`https://t.me/${KANAL}/${x.i}`,...h},'Kanaldagi postni ko‘rish'),el('pre',null,x.t),
   el('small',null,(!x.z&&x.p.length&&x.d<String(new Date().getFullYear())?'Hozirgi narxi boshqa bo‘lishi mumkin. ':'')+'Bor-yo‘qligini sotuvchidan so‘rang.'))));
  if(!$('oyna').open)$('oyna').showModal();$('oyna').scrollTop=0;orqaTugma()}
