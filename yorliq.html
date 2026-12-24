@@ -27,6 +27,8 @@ button{font-weight:700;cursor:pointer}:focus-visible{outline:3px solid #ffb300;o
 @media print{header,#sonlar,#xabar{display:none!important}body{background:#fff}#qogoz{display:block;padding:0}
 .y{break-after:page}.y:last-child{break-after:auto}
 .a4 #qogoz{display:grid;grid-template-columns:repeat(3,63mm);gap:2mm;justify-content:center}.a4 .y{break-after:auto;outline:.2mm dashed #bbb}}
+.holat{margin:16px;padding:20px;border-radius:16px;background:#fff;font-size:18px}.holat h2{margin:0 0 6px;font-size:26px;line-height:1.15}.holat p{margin:0 0 12px}.holat.ok{background:#d9f7e0}.holat.yomon{background:#ffd9d0}.holat button{background:#a80f3a;color:#fff;margin:4px 8px 4px 0}.holat li{margin:4px 0;font-size:15px}
+@media print{.holat{display:none!important}}
 </style>
 </head>
 <body>
@@ -34,7 +36,7 @@ button{font-weight:700;cursor:pointer}:focus-visible{outline:3px solid #ffb300;o
 <select id="olcham" aria-label="Yorliq o‘lchami"><option value="58x30">58 × 30 mm</option><option value="58x40">58 × 40 mm</option><option value="60x40">60 × 40 mm</option><option value="40x30">40 × 30 mm</option><option value="43x25">43 × 25 mm</option><option value="a4">A4 qog‘oz</option></select>
 <label><input type="checkbox" id="narx" checked>Narxi</label><label><input type="checkbox" id="nom" checked>Nomi</label>
 <button id="chop">Chop etish</button></header>
-<div id="sonlar"></div><p id="xabar" role="status"></p><div id="qogoz"></div>
+<section id="holat" class="holat" hidden></section><div id="sonlar"></div><p id="xabar" role="status"></p><div id="qogoz"></div>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
@@ -48,17 +50,51 @@ const C='21222222212222222112122312132213122212221312231213221222121322131223121
 const c128=s=>{const v=/^\d+$/.test(s)&&s.length%2===0?[105,...s.match(/../g).map(Number)]:[104,...[...s].map(c=>c.charCodeAt(0)-32)];v.push(v.reduce((a,x,i)=>a+x*(i||1),0)%103,106);return v.map(x=>[...C[x]].map((n,i)=>(i%2?'0':'1').repeat(n)).join('')).join('')};
 function chiz(s){const b=/^\d{13}$/.test(s)&&chk(s)==s[12]?ean(s):c128(s),n=b.length+20,ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');let d='';for(const m of b.matchAll(/1+/g))d+=`M${m.index+10} 0h${m[0].length}v10h-${m[0].length}z`;g.setAttribute('viewBox',`0 0 ${n} 10`);g.setAttribute('preserveAspectRatio','none');g.setAttribute('shape-rendering','crispEdges');p.setAttribute('d',d);g.append(p);const mm=($('olcham').value==='a4'?63:parseInt($('olcham').value))*.92,k=Math.floor(mm/.125/n);if(k)g.style.width=k*n*.125+'mm';return g} // 203 dpi printer: har chiziq butun nuqta (0,125 mm)
 
+const oqi=j=>j.map(([n,k,b,p,s])=>({n:String(n),k:String(k||''),b:String(b),p:[].concat(p||[]).map(Number).filter(v=>v>0),s:Math.min(999,Math.max(0,s|0))})).filter(x=>/^[\x21-\x7e]{4,40}$/.test(x.b));
+const REJ=location.hash.match(/^#([ks])\.([0-9a-f]{32})(?:\.([\w-]+))?$/); // k = do'kon kompyuteri (kutadi), s = telefondan yuborish
 let T=[];const avto=location.hash.startsWith('#a.'); // #a. = o'lcham tanlangan bo'lsa darrov chop etadi
-try{const r=atob(location.hash.replace(/^#(a\.)?/,'').replace(/-/g,'+').replace(/_/g,'/')),j=JSON.parse(new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0))));
- T=j.map(([n,k,b,p,s])=>({n:String(n),k:String(k||''),b:String(b),p:[].concat(p||[]).map(Number).filter(v=>v>0),s:Math.min(999,Math.max(0,s|0))})).filter(x=>/^[\x21-\x7e]{4,40}$/.test(x.b))}catch{}
+try{const r=atob((REJ?REJ[3]||'':location.hash.replace(/^#(a\.)?/,'')).replace(/-/g,'+').replace(/_/g,'/')),j=JSON.parse(new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0))));
+ T=oqi(j)}catch{}
 const o=$('olcham'),xot={get:k=>{try{return localStorage.getItem(k)}catch{}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}},at=el('style');document.head.append(at);
 if([...o.options].some(x=>x.value===xot.get('yorliq')))o.value=xot.get('yorliq');
 function yorliq(x){const d=el('div');d.className='y';if($('nom').checked)d.append(el('i',x.n));d.append(chiz(x.b),el('small',x.b));const p=el('p');if(x.k)p.append(el('span',x.k));if($('narx').checked&&x.p.length){const t=x.p.length>2?num(x.p[0])+' – '+num(x.p.at(-1)):x.p.map(num).join(' / ');p.append(el('b',t+' so‘m'));const u=t.length+x.k.length;d.style.setProperty('--ps',u>19?.08:u>15?.11:.15)}if(p.childNodes.length)d.append(p);return d}
+// ---- masofadan: buyruq AES-GCM bilan shifrlanib ntfy.sh orqali boradi; kanal nomi ham kalitdan hisoblanadi
+const NT='https://ntfy.sh/',kut=m=>new Promise(r=>setTimeout(r,m)),b64=u=>btoa(String.fromCharCode(...u)),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function masofa(rej,sir){
+ const H=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t+sir))),kal=await crypto.subtle.importKey('raw',await H('kalit:'),'AES-GCM',false,['encrypt','decrypt']),kanal='tf'+[...await H('kanal:')].slice(0,15).map(x=>x.toString(16).padStart(2,'0')).join('');
+ const yoz=async(ch,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},kal,new TextEncoder().encode(JSON.stringify(o))));const r=await fetch(NT+ch,{method:'POST',body:b64(iv)+'.'+b64(c)});if(!r.ok)throw Error(r.status)};
+ const och=async m=>{try{const [i,c]=m.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(i)},kal,unb(c))))}catch{return null}};
+ const tingla=(ch,since,f,h)=>{let es,oxir=since,t;const u=()=>{es=new EventSource(NT+ch+'/sse?since='+oxir);es.onopen=()=>h?.(true);es.onmessage=async e=>{const m=JSON.parse(e.data);if(m.event&&m.event!=='message')return;oxir=m.id;const o=await och(m.message);f(o,m)};es.onerror=()=>{h?.(false);es.close();clearTimeout(t);t=setTimeout(u,2500)}};u();return()=>{clearTimeout(t);es.close()}};
+ const q=$('holat'),kor=(c,h,p,...k)=>{q.className='holat '+c;q.replaceChildren(el('h2',h),el('p',p),...k);q.hidden=false},tug=(t,f)=>{const b=el('button',t);b.onclick=f;return b};
+ if(rej==='s'){ // ---- telefon
+  for(const i of['sonlar','qogoz','xabar'])$(i).hidden=true;document.querySelector('header').hidden=true;
+  const ish=T.filter(x=>x.s).map(x=>[x.n,x.k,x.b,x.p,x.s]),jami=ish.reduce((a,x)=>a+x[4],0),yop=tug('Katalogga qaytish',()=>{window.close();setTimeout(()=>{q.lastChild.textContent='Shu oynani yopib, katalogga qayting.'},300)});
+  history.replaceState(null,'',location.pathname+'#s.'+sir); // sahifa yangilansa qayta yubormaydi
+  if(!ish.length)return kor('','Bu buyruq yuborilgan','Yangi yorliq uchun katalogga qaytib, tovarni tanlang.',yop);
+  const id=b64(crypto.getRandomValues(new Uint8Array(9))),bol=[[]];for(const x of ish){if(JSON.stringify([...bol.at(-1),x]).length>1500)bol.push([]);bol.at(-1).push(x)}
+  const olindi=new Set();let tayyor=false;const toxta=tingla(kanal+'j',Math.floor(Date.now()/1000)-5,o=>{if(o?.id!==id)return;olindi.add(o.q);if(olindi.size===bol.length){tayyor=true;toxta();kor('ok','Printerga berildi: '+num(jami)+' ta',ish.map(x=>x[0]+' — '+x[4]+' ta').slice(0,8).join(', '),yop)}});
+  const yubor=async(k=0)=>{kor('','Yuborilmoqda…',num(jami)+' ta yorliq');
+   try{for(;k<bol.length;k++)await yoz(kanal,{id,q:k,t:bol[k],v:Date.now()})}catch{return kor('yomon','Yuborilmadi','Internetni tekshirib, qayta bosing.',tug('Qayta yuborish',()=>yubor(k)),yop)}
+   if(!tayyor)kor('','Yuborildi, printer javobi kutilmoqda…',num(jami)+' ta yorliq');await kut(20000);if(!tayyor)kor('yomon','Kompyuter javob bermadi','Do‘kondagi kompyuter yoniq va “Printer kutish” oynasi ochiqligini tekshiring. Qayta yubormang: oyna 30 daqiqa ichida ochilsa, yorliqlar o‘zi chiqadi.',yop)};
+  return yubor()}
+ // ---- do'kon kompyuteri
+ document.title='Printer kutish';document.querySelector('h1').textContent='Printer kutish';$('sonlar').hidden=$('xabar').hidden=true;$('chop').hidden=true;
+ const korgan=new Set((xot.get('korgan')||'').split(' ')),navbat=[],tarix=[];let band=false,aloqa=null;
+ // alohida Chrome oynasi: so'ramasdan chop etadi, Windows yonganda o'zi ochiladi
+ const bat=()=>{const s=['@echo off','set "U='+location.origin+location.pathname+'#k.'+sir+'"','set "C=%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe"','if not exist "%C%" set "C=%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe"','if not exist "%C%" set "C=%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe"','if not exist "%C%" (echo Google Chrome topilmadi. Avval Chrome ornating. & pause & exit /b)','set "A=%AppData%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\TurfaPrinter.bat"','if /i not "%~f0"=="%A%" copy /y "%~f0" "%A%" >nul','start "" "%C%" --kiosk-printing --user-data-dir="%LocalAppData%\\TurfaPrinter" --no-first-run --no-default-browser-check --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows --app="%U%"',''].join('\r\n'),a=el('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/octet-stream'}));a.download='TurfaPrinter.bat';a.click()};
+ const oyna=matchMedia('(display-mode: standalone)').matches;
+ const chiq=()=>{const u=el('ul');for(const h of tarix.slice(0,8))u.append(el('li',h));kor(aloqa?'ok':'yomon',aloqa?'Tayyor, buyruq kutilmoqda':aloqa===null?'Ulanmoqda…':'Aloqa yo‘q, qayta ulanmoqda…',aloqa?'Bu oynani yopmang. Telefondan yuborilgan yorliqlar shu yerdan chiqadi.':'Kompyuterning internetini tekshiring.',tug('Sinov yorlig‘i chiqarish',()=>{navbat.push({t:[['Sinov yorlig‘i','TEST','2900000000001',[1000],1]]});ishla()}),...(oyna?[]:[tug('Printer dasturini yuklash (Windows)',bat)]),u)};
+ const bos=()=>new Promise(r=>{const t=setTimeout(r,8000);onafterprint=()=>{clearTimeout(t);r()};print()});
+ const ishla=async()=>{if(band)return;band=true;for(let o;o=navbat.shift();){T=oqi(o.t);chizish();await kut(250);await bos();const n=T.reduce((a,x)=>a+x.s,0);tarix.unshift(new Date().toLocaleTimeString('ru')+' · '+T.map(x=>x.n+' ('+x.s+')').join(', ').slice(0,120)+' · '+num(n)+' ta');T=[];chizish();chiq();if(o.id)for(let i=0;i<3;i++)try{await yoz(kanal+'j',{id:o.id,q:o.q});break}catch{await kut(1500)}await kut(400)}band=false};
+ chiq();navigator.wakeLock?.request('screen').catch(()=>{});
+ tingla(kanal,xot.get('oxirgi')||'30m',(o,m)=>{xot.set('oxirgi',m.id);if(!o||!Array.isArray(o.t)||!o.id)return;const k=o.id+'/'+o.q;if(korgan.has(k)||Date.now()/1000-m.time>1800)return;korgan.add(k);xot.set('korgan',[...korgan].slice(-200).join(' '));navbat.push(o);ishla()},a=>{if(a!==aloqa){aloqa=a;chiq()}});
+}
 function chizish(){const a=o.value==='a4',[w,h]=a?[63,38]:o.value.split('x');document.body.className=a?'a4':'';document.body.style.cssText=`--w:${w}mm;--h:${h}mm`;at.textContent=`@page{size:${a?'A4 portrait':w+'mm '+h+'mm'};margin:${a?'8mm 5mm':0}}`;
  const n=T.reduce((s,x)=>s+x.s,0);$('qogoz').replaceChildren(...T.flatMap(x=>Array.from({length:x.s},()=>yorliq(x))));$('chop').disabled=!n;$('chop').textContent=`Chop etish: ${num(n)} ta`;
  $('xabar').textContent=T.length?'Printer oynasida ham shu o‘lchamni tanlang va masshtabni 100% qoldiring.':'Tovar tanlanmagan. Boshqaruv sahifasida tovarlarni belgilab, “Yorliq” tugmasini bosing.'}
 T.forEach((x,i)=>{const l=el('label'),n=el('input');n.type='number';n.min=0;n.max=999;n.value=x.s;n.id='s'+i;n.oninput=()=>{x.s=Math.min(999,Math.max(0,n.value|0));chizish()};l.append(el('span',x.n+(x.k?' · '+x.k:'')),n);$('sonlar').append(l)});
 o.onchange=()=>{xot.set('yorliq',o.value);chizish()};$('narx').onchange=$('nom').onchange=chizish;$('chop').onclick=()=>{xot.set('yorliq',o.value);print()};onhashchange=()=>location.reload();chizish();
+if(REJ)masofa(REJ[1],REJ[2]);
 if(avto&&T.length){history.replaceState(null,'',location.hash.replace('#a.','#'));if(!/Android|iPhone|iPad/.test(navigator.userAgent))onafterprint=()=>setTimeout(()=>window.close(),500);setTimeout(()=>print(),300)}
 }
 </script>
