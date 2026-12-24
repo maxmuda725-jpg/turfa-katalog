@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Yorliq chop etish</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#ffe6ec;color:#24090f;font:16px/1.4 system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#a80f3a;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1{font-size:22px;margin:0 auto 0 0;line-height:1.1}
+select,button,input{font:inherit;min-height:44px;border-radius:10px;border:0;padding:0 12px;background:#fff;color:#24090f}
+button{font-weight:700;cursor:pointer}:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+#chop{background:#ffb300}header label{display:flex;gap:6px;align-items:center;min-height:44px}header input{min-height:0;width:20px;height:20px}
+#sonlar{padding:12px 16px;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+#sonlar label{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:8px 8px 8px 12px;font-size:15px;overflow-wrap:anywhere}
+#sonlar input{width:84px;flex:none;border:1px solid #d9a5b2;font-weight:700;text-align:center}
+#xabar{padding:0 16px;margin:8px 0;font-size:15px}
+#qogoz{display:flex;flex-wrap:wrap;gap:10px;padding:8px 16px 40px;align-items:start}
+.y{width:var(--w);height:var(--h);background:#fff;color:#000;padding:calc(var(--h)*.045) calc(var(--w)*.04);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;font-family:Arial,Helvetica,sans-serif;line-height:1.08;break-inside:avoid}
+.y i{font-style:normal;font-size:calc(var(--h)*.092);max-height:2.2em;overflow:hidden;width:100%;overflow-wrap:anywhere}
+.y svg{width:100%;flex:1 1 0;min-height:0;display:block}
+.y small{font-size:calc(var(--h)*.088);letter-spacing:.06em}
+.y p{margin:0;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:1mm;font-size:calc(var(--h)*.1);white-space:nowrap}
+.y b{font-size:calc(var(--h)*var(--ps,.15));margin-inline:auto}.y p span+b{margin-right:0}
+@media print{header,#sonlar,#xabar{display:none!important}body{background:#fff}#qogoz{display:block;padding:0}
+.y{break-after:page}.y:last-child{break-after:auto}
+.a4 #qogoz{display:grid;grid-template-columns:repeat(3,63mm);gap:2mm;justify-content:center}.a4 .y{break-after:auto;outline:.2mm dashed #bbb}}
+</style>
+</head>
+<body>
+<header><h1>Yorliq chop etish</h1>
+<select id="olcham" aria-label="Yorliq o‘lchami"><option value="58x40">58 × 40 mm</option><option value="60x40">60 × 40 mm</option><option value="40x30">40 × 30 mm</option><option value="43x25">43 × 25 mm</option><option value="a4">A4 qog‘oz</option></select>
+<label><input type="checkbox" id="narx" checked>Narxi</label><label><input type="checkbox" id="nom" checked>Nomi</label>
+<button id="chop">Chop etish</button></header>
+<div id="sonlar"></div><p id="xabar" role="status"></p><div id="qogoz"></div>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+const num=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
+// ---- EAN-13 (tekshiruv raqami to'g'ri 13 xonali son), qolgani Code 128
+const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],P=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+const inv=s=>s.replace(/./g,c=>1-c),rev=s=>[...s].reverse().join('');
+const chk=s=>(10-[...s.slice(0,12)].reduce((a,d,i)=>a+d*(i%2?3:1),0)%10)%10;
+const ean=s=>'101'+[...s.slice(1,7)].map((d,i)=>P[s[0]][i]==='L'?L[d]:rev(inv(L[d]))).join('')+'01010'+[...s.slice(7)].map(d=>inv(L[d])).join('')+'101';
+const C='212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232'.match(/.{6}/g).concat('2331112');
+const c128=s=>{const v=/^\d+$/.test(s)&&s.length%2===0?[105,...s.match(/../g).map(Number)]:[104,...[...s].map(c=>c.charCodeAt(0)-32)];v.push(v.reduce((a,x,i)=>a+x*(i||1),0)%103,106);return v.map(x=>[...C[x]].map((n,i)=>(i%2?'0':'1').repeat(n)).join('')).join('')};
+function chiz(s){const b=/^\d{13}$/.test(s)&&chk(s)==s[12]?ean(s):c128(s),n=b.length+20,ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');let d='';for(const m of b.matchAll(/1+/g))d+=`M${m.index+10} 0h${m[0].length}v10h-${m[0].length}z`;g.setAttribute('viewBox',`0 0 ${n} 10`);g.setAttribute('preserveAspectRatio','none');g.setAttribute('shape-rendering','crispEdges');p.setAttribute('d',d);g.append(p);return g}
+
+let T=[];
+try{const r=atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),j=JSON.parse(new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0))));
+ T=j.map(([n,k,b,p,s])=>({n:String(n),k:String(k||''),b:String(b),p:[].concat(p||[]).map(Number).filter(v=>v>0),s:Math.min(999,Math.max(0,s|0))})).filter(x=>/^[\x21-\x7e]{4,40}$/.test(x.b))}catch{}
+const o=$('olcham'),xot={get:k=>{try{return localStorage.getItem(k)}catch{}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}},at=el('style');document.head.append(at);
+if([...o.options].some(x=>x.value===xot.get('yorliq')))o.value=xot.get('yorliq');
+function yorliq(x){const d=el('div');d.className='y';if($('nom').checked)d.append(el('i',x.n));d.append(chiz(x.b),el('small',x.b));const p=el('p');if(x.k)p.append(el('span',x.k));if($('narx').checked&&x.p.length){const t=x.p.length>2?num(x.p[0])+' – '+num(x.p.at(-1)):x.p.map(num).join(' / ');p.append(el('b',t+' so‘m'));const u=t.length+x.k.length;d.style.setProperty('--ps',u>19?.08:u>15?.11:.15)}if(p.childNodes.length)d.append(p);return d}
+function chizish(){const a=o.value==='a4',[w,h]=a?[63,38]:o.value.split('x');document.body.className=a?'a4':'';document.body.style.cssText=`--w:${w}mm;--h:${h}mm`;at.textContent=`@page{size:${a?'A4 portrait':w+'mm '+h+'mm'};margin:${a?'8mm 5mm':0}}`;
+ const n=T.reduce((s,x)=>s+x.s,0);$('qogoz').replaceChildren(...T.flatMap(x=>Array.from({length:x.s},()=>yorliq(x))));$('chop').disabled=!n;$('chop').textContent=`Chop etish: ${num(n)} ta`;
+ $('xabar').textContent=T.length?'Printer oynasida ham shu o‘lchamni tanlang va masshtabni 100% qoldiring.':'Tovar tanlanmagan. Boshqaruv sahifasida tovarlarni belgilab, “Yorliq” tugmasini bosing.'}
+T.forEach((x,i)=>{const l=el('label'),n=el('input');n.type='number';n.min=0;n.max=999;n.value=x.s;n.id='s'+i;n.oninput=()=>{x.s=Math.min(999,Math.max(0,n.value|0));chizish()};l.append(el('span',x.n+(x.k?' · '+x.k:'')),n);$('sonlar').append(l)});
+o.onchange=()=>{xot.set('yorliq',o.value);chizish()};$('narx').onchange=$('nom').onchange=chizish;$('chop').onclick=()=>print();onhashchange=()=>location.reload();chizish();
+}
+</script>
+</body></html>
