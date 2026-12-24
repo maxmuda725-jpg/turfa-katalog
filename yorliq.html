@@ -48,8 +48,8 @@ const C='21222222212222222112122312132213122212221312231213221222121322131223121
 const c128=s=>{const v=/^\d+$/.test(s)&&s.length%2===0?[105,...s.match(/../g).map(Number)]:[104,...[...s].map(c=>c.charCodeAt(0)-32)];v.push(v.reduce((a,x,i)=>a+x*(i||1),0)%103,106);return v.map(x=>[...C[x]].map((n,i)=>(i%2?'0':'1').repeat(n)).join('')).join('')};
 function chiz(s){const b=/^\d{13}$/.test(s)&&chk(s)==s[12]?ean(s):c128(s),n=b.length+20,ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');let d='';for(const m of b.matchAll(/1+/g))d+=`M${m.index+10} 0h${m[0].length}v10h-${m[0].length}z`;g.setAttribute('viewBox',`0 0 ${n} 10`);g.setAttribute('preserveAspectRatio','none');g.setAttribute('shape-rendering','crispEdges');p.setAttribute('d',d);g.append(p);return g}
 
-let T=[];
-try{const r=atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),j=JSON.parse(new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0))));
+let T=[];const avto=location.hash.startsWith('#a.'); // #a. = o'lcham tanlangan bo'lsa darrov chop etadi
+try{const r=atob(location.hash.replace(/^#(a\.)?/,'').replace(/-/g,'+').replace(/_/g,'/')),j=JSON.parse(new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0))));
  T=j.map(([n,k,b,p,s])=>({n:String(n),k:String(k||''),b:String(b),p:[].concat(p||[]).map(Number).filter(v=>v>0),s:Math.min(999,Math.max(0,s|0))})).filter(x=>/^[\x21-\x7e]{4,40}$/.test(x.b))}catch{}
 const o=$('olcham'),xot={get:k=>{try{return localStorage.getItem(k)}catch{}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}},at=el('style');document.head.append(at);
 if([...o.options].some(x=>x.value===xot.get('yorliq')))o.value=xot.get('yorliq');
@@ -58,7 +58,8 @@ function chizish(){const a=o.value==='a4',[w,h]=a?[63,38]:o.value.split('x');doc
  const n=T.reduce((s,x)=>s+x.s,0);$('qogoz').replaceChildren(...T.flatMap(x=>Array.from({length:x.s},()=>yorliq(x))));$('chop').disabled=!n;$('chop').textContent=`Chop etish: ${num(n)} ta`;
  $('xabar').textContent=T.length?'Printer oynasida ham shu o‘lchamni tanlang va masshtabni 100% qoldiring.':'Tovar tanlanmagan. Boshqaruv sahifasida tovarlarni belgilab, “Yorliq” tugmasini bosing.'}
 T.forEach((x,i)=>{const l=el('label'),n=el('input');n.type='number';n.min=0;n.max=999;n.value=x.s;n.id='s'+i;n.oninput=()=>{x.s=Math.min(999,Math.max(0,n.value|0));chizish()};l.append(el('span',x.n+(x.k?' · '+x.k:'')),n);$('sonlar').append(l)});
-o.onchange=()=>{xot.set('yorliq',o.value);chizish()};$('narx').onchange=$('nom').onchange=chizish;$('chop').onclick=()=>print();onhashchange=()=>location.reload();chizish();
+o.onchange=()=>{xot.set('yorliq',o.value);chizish()};$('narx').onchange=$('nom').onchange=chizish;$('chop').onclick=()=>{xot.set('yorliq',o.value);print()};onhashchange=()=>location.reload();chizish();
+if(avto&&T.length){history.replaceState(null,'',location.hash.replace('#a.','#'));if(!xot.get('yorliq'))$('xabar').textContent='Birinchi marta: yuqoridan yorliq o‘lchamini tanlang va “Chop etish”ni bosing. Keyingi safar o‘zi chiqadi.';else{if(!/Android|iPhone|iPad/.test(navigator.userAgent))onafterprint=()=>setTimeout(()=>window.close(),500);setTimeout(()=>print(),300)}}
 }
 </script>
 </body></html>
