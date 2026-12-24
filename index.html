@@ -101,7 +101,7 @@ const joy={};addEventListener('scroll',()=>{clearTimeout(joy.t);const h=location
 const uzoq=(a,c)=>{if(Math.abs(a.length-c.length)>1)return 9;let p=Array.from({length:c.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=c.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==c[j-1]));p=q}return p[c.length]};
 const kod=w=>/^\d[\d-]*$/.test(w);
 function qidir(s){let w=norm(s).split(/[^\p{L}\d-]+/u).filter(Boolean).map(bol);if(!w.length)return null;
- const sina=w=>T.map(x=>{let o=0;for(const z of w){const v=kod(z)?x.kk===z?9:x.kk.startsWith(z)?7:z.length>2&&x.kk.includes(z)?3:x.nn.includes(z)?1:0:x.nn.includes(z)?6:x.bb.includes(z)?4:x.h.includes(z)?1:0;if(!v)return null;o+=v}return[x,o]}).filter(Boolean);
+ const sina=w=>T.map(x=>{let o=0;for(const z of w){const v=kod(z)?x.kk===z||x.sh===z?9:z.length>4&&x.sh?.startsWith(z)?7:x.kk.startsWith(z)?7:z.length>2&&x.kk.includes(z)?3:x.nn.includes(z)?1:0:x.nn.includes(z)?6:x.bb.includes(z)?4:x.h.includes(z)?1:0;if(!v)return null;o+=v}return[x,o]}).filter(Boolean);
  let r=sina(w),tuz='';if(!r.length){const y=w.map(z=>kod(z)||z.length<4||T.some(x=>x.h.includes(z))?z:SOZ.find(c=>uzoq(z,c)<2)||z);if(y.join()!==w.join()){r=sina(y);if(r.length){tuz=y.join(' ');w=y}}}
  const bl=[];for(const x of G)if(w.every(z=>x.q.includes(z)))bl.push([x,hG(x)]);for(const x of B)if(!G.some(y=>y.n===x.n)&&w.every(z=>x.q.includes(z)))bl.push([x,hB(x)]);
  return{r:r.sort((x,y)=>y[1]-x[1]||y[0].i-x[0].i).map(x=>x[0]),bl:bl.slice(0,9),tuz}}
@@ -122,7 +122,7 @@ const kuzat=new IntersectionObserver(e=>e.at(-1).isIntersecting&&yana(),{rootMar
 
 const tgOch=e=>{if(tg()?.initData){e.preventDefault();tg().openTelegramLink(e.currentTarget.href)}};
 function och(x){const xat=`Assalomu alaykum! Shu tovar bormi?\n${x.n}${x.k?`\nKod: ${x.k}`:''}${x.p.length?`\nNarxi: ${narx(x)}`:''}\nhttps://t.me/${KANAL}/${x.i}`,h={target:'_blank',rel:'noopener noreferrer',onclick:tgOch};
- $('oyna').replaceChildren(el('button',{class:'yop','aria-label':'Yopish',onclick:()=>$('oyna').close()},'×'),el('div',{class:'oy'},rasm(x.i,x.n),el('div',null,el('strong',null,narx(x)),x.k&&el('p',null,'Kod: '+x.k),el('h3',null,x.n),
+ $('oyna').replaceChildren(el('button',{class:'yop','aria-label':'Yopish',onclick:()=>$('oyna').close()},'×'),el('div',{class:'oy'},rasm(x.i,x.n),el('div',null,el('strong',null,narx(x)),x.k&&el('p',null,'Kod: '+x.k),x.sh&&el('p',null,'Shtrix-kod: '+x.sh),el('h3',null,x.n),
   el('a',{class:'asosiy',href:`https://t.me/${SOTUVCHI}?text=${encodeURIComponent(xat)}`,...h},'Sotuvchiga yozish'),el('a',{href:`https://t.me/${KANAL}/${x.i}`,...h},'Kanaldagi postni ko‘rish'),el('pre',null,x.t),
   el('small',null,(!x.z&&x.p.length&&x.d<String(new Date().getFullYear())?'Hozirgi narxi boshqa bo‘lishi mumkin. ':'')+'Bor-yo‘qligini sotuvchidan so‘rang.'))));
  if(!$('oyna').open)$('oyna').showModal();$('oyna').scrollTop=0;orqaTugma()}
