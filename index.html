@@ -38,7 +38,9 @@ h2{font-size:clamp(28px,7vw,44px);font-weight:900;letter-spacing:-.025em;line-he
 .plit span{position:absolute;inset:auto 12px 12px}.plit b{display:block;font-size:clamp(18px,5vw,23px);font-weight:800;line-height:1.08;overflow-wrap:break-word}
 .plit small{font-size:14px}
 @media(hover:hover){.plit button:hover img{transform:scale(1.05)}}
-.ich{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ich{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:3px 16px;scrollbar-width:none}
+.xil{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,150px),1fr));gap:14px 10px;margin-bottom:34px}.xil button{align-self:start}.xil img{aspect-ratio:1;border-radius:14px}.xil b{display:block;font-size:15px;font-weight:600;line-height:1.15;margin-top:6px;overflow-wrap:break-word}.xil small{color:var(--kul);font-size:13px}
+#hamma{font-size:26px;margin-bottom:12px}
 .ich button[aria-pressed=true]{background:var(--anor);color:#fff}.ich small{font-weight:400;font-size:13px}
 .topildi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px;margin-bottom:22px}
 .topildi button{display:flex;align-items:center;gap:12px;background:var(--pushti);border-radius:14px;padding:6px;font-weight:600}
@@ -67,6 +69,7 @@ pre{white-space:pre-wrap;font:inherit;font-size:15px;color:var(--kul);margin:0;o
 <div id="bosh" hidden><div class="tez" id="tez"></div><section class="plit" id="plit" aria-label="Bo‘limlar"></section></div>
 <div id="sar" hidden><h2 id="nom"></h2><p class="son" id="son" role="status"></p></div>
 <nav class="ich" id="ich" aria-label="Ichki bo‘limlar" hidden></nav>
+<nav class="xil" id="xil" aria-label="Xillari" hidden></nav><h2 id="hamma" hidden>Hammasi</h2>
 <section class="topildi" id="topildi" aria-label="Mos bo‘limlar" hidden></section>
 <div class="sara" id="sara" hidden><select id="narx" aria-label="Narx"><option value="">Har qanday narx</option><option value="0-20000">20 000 gacha</option><option value="20000-50000">20 000 – 50 000</option><option value="50000-100000">50 000 – 100 000</option><option value="100000-300000">100 000 – 300 000</option><option value="300000-99999999">300 000 dan yuqori</option></select><select id="tartib" aria-label="Tartib"><option value="">Avval yangilari</option><option value="arzon">Avval arzonlari</option><option value="qimmat">Avval qimmatlari</option></select></div>
 <section id="tovarlar" aria-label="Tovarlar"></section><div id="oxir"></div>
@@ -87,7 +90,7 @@ const rasm=(i,alt='')=>el('img',{src:`i/${i}.webp`,alt,loading:'lazy',decoding:'
 let B=[],G=[],T=[],SOZ=[],g=null,b=null,royxat=[],soni=0,taymer,oldingi='';
 
 // ---- manzil: #g/Vazalar, #b/Shisha vazalar, #q/vaza. Telefonning "orqaga" tugmasi shu tufayli ishlaydi
-const yol=(h,almash)=>{if(('#'+h)===location.hash||(!h&&!location.hash))return ochish();almash?(history.replaceState(null,'',h?'#'+h:location.pathname+location.search),ochish()):h?location.hash=h:(history.pushState(null,'',location.pathname+location.search),ochish())};
+const yol=(h,almash)=>{if(('#'+h)===location.hash||(!h&&!location.hash))return ochish();history[almash?'replaceState':'pushState'](almash?history.state:{k:1},'',h?'#'+h:location.pathname+location.search);ochish()};
 const hG=x=>'g/'+encodeURIComponent(x.n),hB=x=>'b/'+encodeURIComponent(x.n);
 function ochish(){if(!B.length)return;let[t,v='']=location.hash.slice(1).split('/');try{v=decodeURIComponent(v)}catch{v=''}
  b=t==='b'?B.find(x=>x.n===v)||null:null;g=b?G.find(x=>x.n===b.g):t==='g'?G.find(x=>x.n===v)||null:null;const s=t==='q'?v:'';if($('q').value.trim()!==s)$('q').value=s;
@@ -107,9 +110,10 @@ function chiz(){const s=$('q').value.trim(),k=s?qidir(s):null,o=$('narx').value,
  $('tozala').hidden=!$('q').value;$('orqa').hidden=bosh;$('tepa').hidden=!bosh;$('bosh').hidden=!bosh;$('yuk').hidden=true;
  let r=k?k.r:b?T.filter(x=>B[x.c]===b):g?T.filter(x=>B[x.c].g===g.n):T;
  if(o)r=r.filter(x=>x.p.length&&x.p[0]>=a&&x.p[0]<=c);if(t)r=[...r].sort((x,y)=>t==='arzon'?(x.p[0]??1e12)-(y.p[0]??1e12):(y.p[0]??0)-(x.p[0]??0));royxat=r;
- $('sar').hidden=$('sara').hidden=false;$('nom').textContent=bosh?'Yangi kelganlar':k?s:g.n;$('son').textContent=r.length?`${son(r.length)} ta tovar`+(k?.tuz?` («${k.tuz}» bo‘yicha)`:''):'Hech narsa topilmadi. Qisqaroq so‘z yoki kodning boshini yozib ko‘ring.';
- const ich=!k&&g?B.filter(x=>x.g===g.n):[];$('ich').hidden=ich.length<2;
- if(ich.length>1)$('ich').replaceChildren(el('button',{'aria-pressed':!b,onclick:()=>yol(hG(g),1)},'Hammasi'),...ich.map(x=>el('button',{'aria-pressed':x===b,onclick:()=>yol(hB(x),1)},x.n+' ',el('small',null,son(x.s)))));
+ $('sar').hidden=$('sara').hidden=false;$('nom').textContent=bosh?'Yangi kelganlar':k?s:b?b.n:g.n;$('son').textContent=r.length?`${son(r.length)} ta tovar`+(k?.tuz?` («${k.tuz}» bo‘yicha)`:''):'Hech narsa topilmadi. Qisqaroq so‘z yoki kodning boshini yozib ko‘ring.';
+ const ich=!k&&g?B.filter(x=>x.g===g.n&&x.s):[],kop=ich.length>1;$('ich').hidden=!kop||!b;$('xil').hidden=$('hamma').hidden=!kop||!!b;
+ if(kop&&!b)$('xil').replaceChildren(...ich.map(x=>el('button',{onclick:()=>yol(hB(x))},rasm(x.r),el('b',null,x.n),el('small',null,son(x.s)+' ta'))));
+ if(kop&&b){$('ich').replaceChildren(el('button',{'aria-pressed':false,onclick:()=>yol(hG(g),1)},'Hammasi'),...ich.map(x=>el('button',{'aria-pressed':x===b,onclick:()=>yol(hB(x),1)},x.n+' ',el('small',null,son(x.s)))));const t=$('ich').querySelector('[aria-pressed=true]');$('ich').scrollLeft=t.offsetLeft-$('ich').offsetLeft-60}
  const bl=k?.bl||[];$('topildi').hidden=!bl.length;$('topildi').replaceChildren(...bl.map(([x,h])=>el('button',{onclick:()=>yol(h)},rasm(x.r),el('span',null,x.n,el('small',null,son(x.s)+' ta tovar')))));
  $('tovarlar').replaceChildren();soni=0;yana();orqaTugma()}
 function yana(){if(soni>=royxat.length)return;$('tovarlar').append(...royxat.slice(soni,soni+=QADAM).map(x=>el('button',{class:'tovar',onclick:()=>och(x)},rasm(x.i,x.n),el('b',null,narx(x)),x.k&&el('strong',null,'Kod: '+x.k),el('span',null,x.n))));
@@ -122,10 +126,10 @@ function och(x){const xat=`Assalomu alaykum! Shu tovar bormi?\n${x.n}${x.k?`\nKo
   el('a',{class:'asosiy',href:`https://t.me/${SOTUVCHI}?text=${encodeURIComponent(xat)}`,...h},'Sotuvchiga yozish'),el('a',{href:`https://t.me/${KANAL}/${x.i}`,...h},'Kanaldagi postni ko‘rish'),el('pre',null,x.t),
   el('small',null,(!x.z&&x.p.length&&x.d<String(new Date().getFullYear())?'Hozirgi narxi boshqa bo‘lishi mumkin. ':'')+'Bor-yo‘qligini sotuvchidan so‘rang.'))));
  if(!$('oyna').open)$('oyna').showModal();$('oyna').scrollTop=0;orqaTugma()}
-function orqaga(){$('oyna').open?$('oyna').close():$('q').value&&oldingi?yol(oldingi.slice(1),1):b?yol(hG(g),1):yol('')}
+function orqaga(){$('oyna').open?$('oyna').close():history.state?.k?history.back():$('q').value&&oldingi?yol(oldingi.slice(1),1):b?yol(hG(g),1):yol('')}
 function orqaTugma(){const k=tg()?.initData&&tg().BackButton;if(k)$('oyna').open||location.hash?k.show():k.hide()}
 $('oyna').onclick=e=>{if(e.target===$('oyna'))$('oyna').close()};$('oyna').onclose=orqaTugma;
-$('q').oninput=()=>{$('tozala').hidden=!$('q').value;clearTimeout(taymer);taymer=setTimeout(()=>{const s=$('q').value.trim(),qb=location.hash.startsWith('#q/');if(!s)return qb&&yol(oldingi.slice(1),1);if(!qb)oldingi=location.hash;const h='#q/'+encodeURIComponent(s);history[qb?'replaceState':'pushState'](null,'',h);chiz();scrollTo(0,0)},160)};
+$('q').oninput=()=>{$('tozala').hidden=!$('q').value;clearTimeout(taymer);taymer=setTimeout(()=>{const s=$('q').value.trim(),qb=location.hash.startsWith('#q/');if(!s)return qb&&(history.state?.k?history.back():yol(oldingi.slice(1),1));if(!qb)oldingi=location.hash;const h='#q/'+encodeURIComponent(s);history[qb?'replaceState':'pushState'](qb?history.state:{k:1},'',h);chiz();scrollTo(0,0)},160)};
 $('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};$('tozala').onclick=()=>{$('q').value='';$('q').oninput();$('q').focus()};
 $('narx').onchange=$('tartib').onchange=chiz;$('orqa').onclick=orqaga;$('tepaga').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 addEventListener('popstate',ochish);history.scrollRestoration='manual';
